@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Grammar</title>
+</head>
+
+<body>
+
+    <div class="grammar-card">
+
+        <h1>Verb Mechanics</h1>
+
+        <p>Learn how German verbs work.</p>
+
+        <button id="learnMoreBtn">Learn More</button>
+
+        <div id="grammarContent" style="display: none;">
+
+            <% grammarLines.forEach(line => { %>
+                <p><%= line %></p>
+            <% }) %>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        const button = document.getElementById("learnMoreBtn");
+        const content = document.getElementById("grammarContent");
+
+        button.addEventListener("click", function() {
+            content.style.display = "block";
+        });
+
+    </script>
+
+</body>
+</html>

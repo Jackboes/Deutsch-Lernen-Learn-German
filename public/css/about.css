@@ -1,0 +1,180 @@
+.text-style{
+    font-family: "Lilita One", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.punchline-style{
+    font-family: "Nunito Sans", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.our-story-text{
+    font-family: "Nunito Sans", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 20px;
+}
+
+.note-text-style{
+    font-family: "Nunito Sans", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 20px;
+}
+
+.goal-text-style{
+    font-family: "Nunito Sans", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 20px;
+}
+
+
+h3{
+    font-family: "Lilita One", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+h2{
+    font-family: "Lilita One", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+
+:root {
+  --bg-primary: #F8FAFC;       /* Soft, clean slate background */
+  --bg-card: #FFFFFF;          /* Pure white card backgrounds */
+  --text-main: #0F172A;        /* Dark slate text */
+  --text-muted: #475569;       /* Muted grey for body paragraphs */
+  --primary-accent: #FFD460;   
+  --secondary-accent: #2D4059; /* Amber/Gold for subtitles and highlights */
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+
+
+/* Header & Brand Name */
+header  {
+  color: var(--primary-accent);
+  font-weight: 700;
+}
+
+/* Page Titles & Subtitles */
+.text-style {
+  color: var(--primary-accent);
+  font-weight: 700;
+}
+
+.punchline-style {
+  color: var(--secondary-accent);
+  font-weight: 600;
+}
+
+/* Navigation Links */
+.nav-pills .nav-link {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.nav-pills .nav-link.active {
+  background-color: var(--primary-accent) !important;
+  color: #FFFFFF !important;
+  border-radius: 8px;
+}
+
+/* Body Text Styling */
+.our-story-text, 
+.note-text-style, 
+.goal-text-style,.punchline-style {
+  color: var(--text-muted);
+}
+
+/* Subtle image depth */
+.rounded {
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+.diff-style{
+    color: #EA5455;
+}
+
+
+.decoration-text::before{
+  content: "";
+  display: inline-block;
+  width: 44px;
+  height: 28px;
+  margin-right: 10px;
+  border-radius: 5px;
+  background-image: url("https://flagcdn.com/de.svg");
+  background-size: cover;
+  vertical-align: middle;
+}
+
+
+.text-body-secondary{
+    font-family: "Lilita One", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+
+
+/* .our-story-style::before{
+  content: "";
+  display: inline-block;
+  width: 38px;
+  height: 38px;
+  margin-right: 30px;
+  border-radius: 10px;
+  background-image: url("../About-Us-Images/book.svg");
+  background-size: cover;
+  vertical-align: middle;
+} */
+
+body {
+    min-height: 100vh;
+    background-color: #F4F4F8;
+}
+
+.slide-wrapper,
+.slide-wrapper-two {
+    opacity: 0;
+    transform: translateY(200px);
+    transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slide-wrapper.active,
+.slide-wrapper-two.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.nav-link{
+    font-family: "Ubuntu", sans-serif;
+    font-weight: 300;
+    font-style: normal;
+    font-size: 17px;
+}
+
+/* Icons Position & styling */
+.our-story-icon,
+.our-goal-icon
+{
+    width: 35px;
+    height: 35px;
+    margin-left: 10px;
+    margin-bottom: 10px;
+    vertical-align: middle;
+}

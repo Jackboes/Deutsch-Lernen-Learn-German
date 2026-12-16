@@ -1,0 +1,97 @@
+h3{
+    font-family: 'Inter', sans-serif !important;
+   font-weight: 800;
+    letter-spacing: -0.025em;
+    font-style: normal;
+}
+
+p{
+    font-family: "Nunito Sans", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+body{
+    background-color:#F9FAFB;
+}
+
+.translation-card{
+  width: 1389px;
+  height: 725px;
+  padding: 35px;
+  border: 1px solid #e8e8ea;
+  border-radius: 28px;
+  background: #fff;
+}
+.text-card {
+  height: 437px; overflow: hidden;
+  border: 1px solid #E5E7EB; 
+  border-radius: 20px;
+}
+.text-card .card-header {
+  height: 66px;
+  flex-shrink: 0; 
+  padding: 0 25px;
+  background: #fff; 
+  border-bottom: 1px solid #F3F4F6;
+}
+.text-card .card-body {
+    min-height: 0; 
+}
+
+.text-card .card-footer {
+  height: 71px; 
+  flex-shrink: 0; 
+  padding: 0 25px;
+  background: #fff; 
+  border-top: 1px solid #F3F4F6;
+}
+
+.card-title-text { 
+    font-size: 18px; 
+    font-weight: 600; 
+    color: #1F2937; 
+}
+.card-tag { 
+    font-size: 15px; 
+    color: #9CA3AF; 
+}
+
+.text-card .card-area {
+  padding: 28px 25px; 
+  border: 0; 
+  border-radius: 0;
+  font-size: 22px; resize: vertical;
+}
+
+.text-card .card-area:focus { 
+    box-shadow: none; 
+}
+
+.text-card .card-area::placeholder { 
+    color: #D1D5DB; 
+}
+
+.icon-btn {
+  padding: 0; 
+  border: 0; 
+  background: none;
+  font-size: 20px; 
+  line-height: 1; 
+  color: #9CA3AF;
+}
+
+.text-card:focus-within {
+  border-color: #DA323B;
+  box-shadow: 0 0 0 3px rgba(218, 50, 59, .08);
+}
+
+.lang-card-row{
+    background: #F9FAFB;
+}
+/* 
+.text-card { 
+    width: 648px; 
+    height: 436px; 
+    border-radius: 20px; 
+} */

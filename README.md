@@ -1,5 +1,3 @@
-# 🇩🇪 Deutschland
-
 # Deutsch Lernen – Learn German
 
 **Designed by Learners, Designed for Learners.**

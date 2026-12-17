@@ -210,16 +210,12 @@ passport.use(new GoogleStrategy({
         if (!cred) {
 
             const newUser = await db.query(
-                'UPDATE users SET google_id = $1 WHERE email = $2',
-                [profile.id, profile.emails[0].value]   
+                'INSERT INTO users (email, google_id) VALUES ($1, $2) RETURNING *',
+                [profile.emails[0].value, profile.id]
+ 
             );
 
             const id = newUser.rows[0].id;
-
-            await db.query(
-                'UPDATE users SET google_id = $1 WHERE id = $2',
-                [profile.id, id]
-            );
 
             const user = {
                 id: id,
@@ -259,7 +255,7 @@ const outputFolder = path.join(
     "audio",
     "vocabulary",
     "A2-Level-Vocab",
-    "Travel-Holidays"
+    "Transport-City"
 );
 
 // Create the folder if it doesn't exist
@@ -278,7 +274,7 @@ function createFileName(word) {
 }
 
 // Generate audio for every word
-for (const item of travelVaccation) {
+for (const item of transportsCity) {
     const word = item.word;
     const fileName = `${createFileName(word)}.wav`;
     const filePath = path.join(outputFolder, fileName);
@@ -534,7 +530,7 @@ deutLern.get("/travelVaccation-a2",async(req,res)=>{
         const result = await db.query("SELECT * FROM a2_vocabulary WHERE topic_id = 6");
          res.render("VocabularyCardLevelTwo/travel",
         {vocabulary:result.rows, title:"Travel & Vaccaction",vocabJs:"travelVacc-level-two.js",pageJs:"vocard.js",
-            audioLevel:"A2-Level-Vocab", audioTopic: "Travel-Vacation"
+            audioLevel:"A2-Level-Vocab", audioTopic: "Travel-Holidays"
         }
     );
     }
@@ -597,8 +593,6 @@ deutLern.post("/translator", async(req,res)=>{
 
     
 });
-
-
 
 
 

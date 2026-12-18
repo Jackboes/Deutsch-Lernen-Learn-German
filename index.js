@@ -74,11 +74,10 @@ deutLern.get('/login/google', passport.authenticate('google',
 ));
 
 deutLern.get('/auth/google/callback',
-  passport.authenticate('google', { failureRedirect: '/login', failureMessage: true }),
+  passport.authenticate('google', {failureRedirect: '/login', failureMessage: true }),
     (req, res)=> {
     res.redirect('/index');
   });
-
 
 
 deutLern.get("/index", async (req, res) => {
@@ -236,7 +235,6 @@ passport.use(new GoogleStrategy({
     }
 
 }));
-
 
 
 passport.serializeUser((user,cb)=>{

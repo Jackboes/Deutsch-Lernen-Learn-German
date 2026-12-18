@@ -42,13 +42,13 @@ input.form-control:focus{
 }
 
 body{
-   background: linear-gradient(135deg, #ffe4e6, #fecdd3, #fda4af);
+    background-color:#F9FAFB;
 }
 
 .style-form{
     border-radius: 20px;
     overflow: hidden;  
-    box-shadow: 0 140px 180px rgba(0, 0, 0, 1);
+    /* box-shadow: 0 140px 180px rgba(0, 0, 0, 1); */
     
     
 }
@@ -62,6 +62,13 @@ body{
     --bs-btn-hover-border-color:  #EA5455;
     background-color: #2D4059;
     color: white;     
+}
+
+.social-btn:hover{
+    background-color: #F5F5F5;
+    border-color: #D6D6D6;
+    color: #2B2A28;
+    transition: 0.2s ease-in-out;
 }
 
 .nav-link{

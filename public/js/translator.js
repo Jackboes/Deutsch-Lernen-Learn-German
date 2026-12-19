@@ -1,3 +1,29 @@
+const cardWord = document.getElementById("card-word");
+const textSpace = document.getElementById("source");
+
+textSpace.addEventListener("input",function(){
+    let charCount = this.value
+    cardWord.textContent = charCount.length + "/2000";
+    charCount.trim();
+
+
+    let wordList = charCount.split(/\s/);
+
+    // Remove spaces from between words 
+    let words = wordList.filter(function (element) {
+        return element != "";
+    });
+
+    if(charCount.length === 2000){
+        alert("Word limit reached");
+    }
+    
+    
+});
+
+
+
+
 document.querySelector(".translation-button").addEventListener("click",async()=>{
     const sourceText = document.getElementById("source").value;
 
@@ -18,5 +44,8 @@ document.querySelector(".translation-button").addEventListener("click",async()=>
     document.getElementById("target").value = translationData.translation;
 
 });
+
+
+
 
 

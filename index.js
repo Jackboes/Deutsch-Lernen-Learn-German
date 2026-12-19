@@ -81,6 +81,7 @@ deutLern.get('/auth/google/callback',
 
 
 deutLern.get("/index", async (req, res) => {
+    
 
     if(!req.isAuthenticated()){
         return res.redirect("/login");
@@ -88,7 +89,7 @@ deutLern.get("/index", async (req, res) => {
 
     try {
         const result = await db.query("SELECT * FROM facts_germany");
-        res.render("index",{title: "Deutsch Lernen", fact: result.rows, pageCss: "home.css", pageJs: "index.js"});
+        res.render("index",{title: "Deutsch Lernen", fact: result.rows, pageCss: "home.css", pageJs: "index.js", currentUser: req.user});
     } 
     catch (error) {
         console.error("Error fetching facts:", error);
@@ -97,7 +98,7 @@ deutLern.get("/index", async (req, res) => {
 });
 
 deutLern.get("/about", (req, res) => {
-    res.render("about", { title: "About Us", pageCss: "about.css", pageJs: "about.js" }, (err, html) => {
+    res.render("about", { title: "About Us", pageCss: "about.css", pageJs: "about.js",currentUser: req.user}, (err, html) => {
         if (err) {
             console.error("EJS RENDER ERROR:", err);
             return res.status(500).send("<pre>" + err.stack + "</pre>");
@@ -157,6 +158,17 @@ deutLern.post("/login",passport.authenticate("local",{
 })   
 );
 
+deutLern.get("/logout",(req,res,next)=>{
+    req.logOut((err) => {
+        if(err){
+            return next(err);
+        }
+
+        res.redirect("/login");
+    });
+});
+
+
 passport.use(new Strategy( async function verify(username, password, cb){
     try {
 
@@ -205,6 +217,7 @@ passport.use(new GoogleStrategy({
         );
 
         const cred = result.rows[0];
+        console.log(profile.photos);
 
         if (!cred) {
 
@@ -218,16 +231,27 @@ passport.use(new GoogleStrategy({
 
             const user = {
                 id: id,
-                email: profile.emails[0].value
+                email: profile.emails[0].value,
+                username: profile.displayName,
+                photo: profile.photos[0].value 
             };
 
             return cb(null, user);
         }
 
         else {
-           return cb(null, cred);
+             const user = {
+                id: cred.id,
+                email: cred.email,
+                username: profile.displayName,
+                photo: profile.photos[0].value 
+            };
+
+           return cb(null, user);
+            
         }
 
+       
 
     } catch (err) {
          console.log(err);
@@ -355,7 +379,7 @@ db.query("SELECT NOW()", (err, res) => {
         // This is the vocabulary section and the cards which contain different topics vocabulary
 
 deutLern.get("/vocabulary",(req,res)=>{
-    res.render("vocabulary",{title:"Vocabulary",pageCss:"vocab.css",pageJs:"vocab.js"});
+    res.render("vocabulary",{title:"Vocabulary",pageCss:"vocab.css",pageJs:"vocab.js",currentUser: req.user});
 });
 
 
@@ -421,7 +445,7 @@ deutLern.get("/schoolUni",(req,res)=>{
 
                 // A2 Level Vocabulary
 deutLern.get("/vocabulary/a2",(req,res)=>{
-    res.render("A2Level");
+    res.render("A2Level",{currentUser: req.user});
 });
 
 // #1 Personal Information
@@ -565,7 +589,7 @@ deutLern.get("/schoolUniversity-a2",(req,res)=>{
 
 
 deutLern.get("/A2-Level-Flashcards",(req,res)=>{
-    res.render("flashcards-A2-level",{title:"A2 Level Flashcards",pageCss:"flashcards-a2-level.css",pageJs:"flashcards-a2-level.js"});
+    res.render("flashcards-A2-level",{title:"A2 Level Flashcards",pageCss:"flashcards-a2-level.css",pageJs:"flashcards-a2-level.js",currentUser: req.user});
 });
 
 // Translation API
@@ -577,7 +601,10 @@ const deeplClient = new deepl.DeepLClient(authKey);
 
 
 deutLern.get("/translator",(req,res)=>{
-    res.render("translator",{title:"Translator",pageCss:"translator.css",pageJs:"translator.js"});
+     if(!req.isAuthenticated()){
+        return res.redirect("/login");
+    }
+    res.render("translator",{title:"Translator",pageCss:"translator.css",pageJs:"translator.js",currentUser: req.user});
 });
 
 deutLern.post("/translator", async(req,res)=>{

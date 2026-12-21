@@ -6,14 +6,17 @@ document.querySelector(".sound-button").addEventListener("click",function(){
 });
 
 var validPassword = document.querySelector(".form-control-two");
+var checkColor = document.getElementById("passwordHelpBlock");
 
 validPassword.addEventListener("blur",function(){
     if(validPassword.value.length >= 8 && validPassword.value.length <= 20){
-        alert("Password selection successfull ! ");
+        checkColor.style.color = "#28A745";
+        
     }
     else{
+        checkColor.style.color = "#DC3545";
         alert("Invalid enter");
-        validPassword.classList.add("active");
+        
     }
 });
 

@@ -609,8 +609,9 @@ deutLern.get("/translator",(req,res)=>{
 
 deutLern.post("/translator", async(req,res)=>{
     const source = req.body.text;
+    const targetLanguage = req.body.targetLanguage;
 
-    const translationResult = await deeplClient.translateText(source, null, 'en-gb');
+    const translationResult = await deeplClient.translateText(source, null, targetLanguage === "EN" ? "en-GB" : "de-DE");
 
     res.json({
         translation: translationResult.text

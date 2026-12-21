@@ -28,6 +28,8 @@ let fromCode = document.getElementById("from-code");
 let toCode = document.getElementById("to-code");
 let source = document.getElementById("source");
 let target = document.getElementById("target");
+const fromLabel = document.getElementById("from-label");
+const toLabel = document.getElementById("to-label");
 const swapButton = document.querySelector(".button-swap");
 
 swapButton.addEventListener("click",function(){
@@ -44,6 +46,14 @@ swapButton.addEventListener("click",function(){
     const tempTextArea = source.value;
     source.value = target.value;
     target.value = tempTextArea;
+
+    const tempPlaceholder = source.placeholder;
+    source.placeholder = target.placeholder;
+    target.placeholder = tempPlaceholder;
+
+    const tempLabel = fromLabel.textContent;
+    fromLabel.textContent = toLabel.textContent;
+    toLabel.textContent = tempLabel;
 });
 
 
@@ -52,6 +62,7 @@ swapButton.addEventListener("click",function(){
 
 document.querySelector(".translation-button").addEventListener("click",async()=>{
     const sourceText = document.getElementById("source").value;
+    const targetLanguage = document.getElementById("to").value;
 
     const result = await fetch("/translator",{
         method: "POST",
@@ -60,7 +71,8 @@ document.querySelector(".translation-button").addEventListener("click",async()=>
         },
 
         body: JSON.stringify({
-            text: sourceText
+            text: sourceText,
+            targetLanguage: targetLanguage
         })
 
        

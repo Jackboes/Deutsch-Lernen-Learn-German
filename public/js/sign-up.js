@@ -39,6 +39,24 @@ confirmPass.addEventListener("blur",function(){
     }
 });
 
+
+const checkPass = document.querySelector(".checkPass");
+const setPassValue = document.querySelector(".set-pass-value");
+const confirmPassValue = document.querySelector(".confirm-pass-value");
+
+checkPass.addEventListener("click",function(){
+    if(checkPass.checked){
+        setPassValue.setAttribute("type","text");
+        confirmPassValue.setAttribute("type","text");
+    }
+    else{
+        setPassValue.setAttribute("type","password");
+        confirmPassValue.setAttribute("type","password");
+    }
+});
+
+
+
 const imageStyle = document.querySelector(".image-style");
 
 imageStyle.addEventListener("load",function(){

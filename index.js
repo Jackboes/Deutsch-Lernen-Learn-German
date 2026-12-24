@@ -611,12 +611,26 @@ deutLern.post("/translator", async(req,res)=>{
     const source = req.body.text;
     const targetLanguage = req.body.targetLanguage;
 
-    const translationResult = await deeplClient.translateText(source, null, targetLanguage === "EN" ? "en-GB" : "de-DE");
 
-    res.json({
+    const result = await db.query('SELECT english_text FROM common_translations WHERE german_text = $1',[source]);
+
+    if(result.rows.length > 0){
+        res.json({
+            translation: result.rows[0].english_text
+        });
+    }
+
+    else{
+        console.log("API calling now")
+        const translationResult = await deeplClient.translateText(source, null, targetLanguage === "EN" ? "en-GB" : "de-DE");
+
+         console.log("DeepL API response received!");
+
+        res.json({
         translation: translationResult.text
-    });
+        });
 
+    }
     
 });
 

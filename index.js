@@ -565,12 +565,21 @@ deutLern.get("/travelVaccation-a2",async(req,res)=>{
 
 
 // #7 Transport & City
-deutLern.get("/transportCity-a2",(req,res)=>{
-    res.render("VocabularyCardLevelTwo/transportCity",
-        {vocabulary:transportsCity, title:"Transport & City",vocabJs:"transportCity-level-two.js",pageJs:"vocard.js",
+deutLern.get("/transportCity-a2", async(req,res)=>{
+    try{
+        const result = await db.query("SELECT * FROM a2_vocabulary WHERE topic_id = 7");
+        res.render("VocabularyCardLevelTwo/transportCity",
+        {vocabulary:result.rows, title:"Transport & City",vocabJs:"transportCity-level-two.js",pageJs:"vocard.js",
              audioLevel:"A2-Level-Vocab", audioTopic: "Transport-City"
         }
     );
+    }
+
+    catch (error) {
+        console.error(error);
+        res.status(500).send("Error fetching vocabulary");
+    }
+    
 });
 
 // #8 Work & Professions

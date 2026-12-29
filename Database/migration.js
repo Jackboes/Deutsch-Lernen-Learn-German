@@ -28,6 +28,8 @@ async function migrateImageToDb() {
             const imagePath = path.resolve(process.cwd(), vocabulary.image);
 
             const imageBuffer = await fs.readFile(imagePath);
+                // Here fs.readFile is actually responsible for converting the image into binary data
+                // And gets stored in the buffer, here called imageBuffer
 
             await db.query(
                 `UPDATE a2_vocabulary
